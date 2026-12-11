@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070318-E00B-CalderiniMixedInversePerturbationUniformityIsEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 8$ and every pair of nonzero coefficients $a,b\\in\\mathbb{F}_{2^m}$, define\n$$\nf_{a,b}(x)=x^{-1}+ax^5+bx^3\n\\qquad (x\\in\\mathbb{F}_{2^m}),\n$$\nwhere $0^{-1}=0$. Its differential uniformity is\n$$\n\\delta(f_{a,b})=\n\\max_{\\substack{\\alpha\\in\\mathbb{F}_{2^m}\\setminus\\{0\\}\\\\\n                \\beta\\in\\mathbb{F}_{2^m}}}\n\\#\\{x\\in\\mathbb{F}_{2^m}:f_{a,b}(x+\\alpha)+f_{a,b}(x)=\\beta\\}.\n$$\nIs $\\delta(f_{a,b})=8$ for every such $m$, $a$ and $b$?",
+          "title": "Calderini’s conjecture on differential uniformity for the inverse with quintic and cubic terms",
+          "value": "Determines whether the differential uniformity of the inverse with nonzero quintic and cubic terms always attains the upper bound of eight in binary extension degrees at least eight."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 8$ 及有限域 $\\mathbb{F}_{2^m}$ 中任意一对非零系数 $a,b$，定义\n$$\nf_{a,b}(x)=x^{-1}+ax^5+bx^3\n\\qquad (x\\in\\mathbb{F}_{2^m}),\n$$\n其中约定 $0^{-1}=0$。其差分均匀度定义为\n$$\n\\delta(f_{a,b})=\n\\max_{\\substack{\\alpha\\in\\mathbb{F}_{2^m}\\setminus\\{0\\}\\\\\n                \\beta\\in\\mathbb{F}_{2^m}}}\n\\#\\{x\\in\\mathbb{F}_{2^m}:f_{a,b}(x+\\alpha)+f_{a,b}(x)=\\beta\\}.\n$$\n对所有满足条件的 $m,a,b$，是否都有 $\\delta(f_{a,b})=8$？",
+          "title": "Calderini 关于逆函数五次与三次混合扰动差分均匀度的猜想",
+          "value": "确定当二元扩张次数至少为八时，加入非零五次项和非零三次项的逆函数，其差分均匀度是否总能达到上界八。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marco Calderini"
+        ],
+        "locator": "Section Ten, subsection One, item Four, page fifteen.",
+        "path": "README.md",
+        "prior_credit": "Marco Calderini proposed the conjecture, proved the bounds in Theorem Eight dot Eleven, and reported the finite-field computations in Table Two.",
+        "revision": "3867b3cb7449299b06d2d2b29e1f8c0e62e3e81a",
+        "sha256": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc"
+      },
+      "state": "preparing",
+      "target_digest": "52a5097de70cb0bd33d39a5eaad7160cb870342c216d7b46f4807dfe0f3f70ad"
+    }
+  }
 }
