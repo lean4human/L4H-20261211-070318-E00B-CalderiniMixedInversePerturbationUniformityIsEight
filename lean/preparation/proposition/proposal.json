@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field is the finite field $\\mathbb{F}_{2^m}$ of characteristic two. The integer $m$ satisfies $m\\ge 8$.",
+      "id": "field-and-degree",
+      "lean_fragment": "  ∀ (m : ℕ), 8 ≤ m →\n    ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n      Fintype.card F = 2 ^ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients satisfy $a\\ne0$ and $b\\ne0$.",
+      "id": "nonzero-coefficients",
+      "lean_fragment": "      ∀ (a b : F), a ≠ 0 → b ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 8$ and every pair of nonzero coefficients $a,b\\in\\mathbb{F}_{2^m}$, define\n$$\nf_{a,b}(x)=x^{-1}+ax^5+bx^3\n\\qquad (x\\in\\mathbb{F}_{2^m}),\n$$\nwhere $0^{-1}=0$. Its differential uniformity is",
+      "id": "mixed-perturbation-and-zero",
+      "lean_fragment": "        let f : F → F := fun x => x⁻¹ + a * x ^ 5 + b * x ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $0^{-1}=0$. Its differential uniformity is\n$$\n\\delta(f_{a,b})=\n\\max_{\\substack{\\alpha\\in\\mathbb{F}_{2^m}\\setminus\\{0\\}\\\\\n                \\beta\\in\\mathbb{F}_{2^m}}}\n\\#\\{x\\in\\mathbb{F}_{2^m}:f_{a,b}(x+\\alpha)+f_{a,b}(x)=\\beta\\}.\n$$",
+      "id": "difference-fiber",
+      "lean_fragment": "        let fiberSize : F → F → ℕ := fun α β =>\n          (Finset.univ.filter (fun x : F => f (x + α) + f x = β)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\delta(f_{a,b})=8$ for every such $m$, $a$ and $b$?",
+      "id": "maximum-equals-eight",
+      "lean_fragment": "        (∀ α β : F, α ≠ 0 → fiberSize α β ≤ 8) ∧\n          (∃ α β : F, α ≠ 0 ∧ fiberSize α β = 8)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3867b3cb7449299b06d2d2b29e1f8c0e62e3e81a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines each difference fiber by counting inputs in the entire field and states that the maximum equals eight by requiring an upper bound for every eligible fiber and a fiber that attains it for each pair of coefficients.",
+      "credit": "Marco Calderini posed the conjecture in item Four of the open problems in Section Ten, subsection One, and provided the bounds and the degree eight computation reported in Theorem Eight dot Eleven and Table Two.",
+      "motivation": "Calderini bounds the differential uniformity of the inverse with nonzero quintic and cubic terms between six and eight. His computation in extension degree eight motivates asking whether the upper bound is always attained from that degree onward.",
+      "statement": "For each integer $m\\ge 8$ and every pair of nonzero coefficients $a,b\\in\\mathbb{F}_{2^m}$, define\n$$\nf_{a,b}(x)=x^{-1}+ax^5+bx^3\n\\qquad (x\\in\\mathbb{F}_{2^m}),\n$$\nwhere $0^{-1}=0$. Its differential uniformity is\n$$\n\\delta(f_{a,b})=\n\\max_{\\substack{\\alpha\\in\\mathbb{F}_{2^m}\\setminus\\{0\\}\\\\\n                \\beta\\in\\mathbb{F}_{2^m}}}\n\\#\\{x\\in\\mathbb{F}_{2^m}:f_{a,b}(x+\\alpha)+f_{a,b}(x)=\\beta\\}.\n$$\nIs $\\delta(f_{a,b})=8$ for every such $m$, $a$ and $b$?",
+      "title": "Calderini’s conjecture on differential uniformity for the inverse with quintic and cubic terms"
+    },
+    "zh": {
+      "contribution": "Lean 目标在整个底域上逐个统计差分方程的解数，并要求对每对允许的系数，所有允许的差分纤维至多含八个元素，且至少有一个纤维恰含八个元素。",
+      "credit": "Marco Calderini 在论文第十节第一小节的第四项开放问题中提出这个猜想，并在定理八点十一和表二中给出界及扩张次数为八时的计算。",
+      "motivation": "Calderini 将含非零五次项和非零三次项的逆函数的差分均匀度限制在六和八之间。扩张次数为八时的计算结果引出这个猜想，即只要扩张次数至少为八，差分均匀度是否总能达到上界八。",
+      "statement": "对每个整数 $m\\ge 8$ 及有限域 $\\mathbb{F}_{2^m}$ 中任意一对非零系数 $a,b$，定义\n$$\nf_{a,b}(x)=x^{-1}+ax^5+bx^3\n\\qquad (x\\in\\mathbb{F}_{2^m}),\n$$\n其中约定 $0^{-1}=0$。其差分均匀度定义为\n$$\n\\delta(f_{a,b})=\n\\max_{\\substack{\\alpha\\in\\mathbb{F}_{2^m}\\setminus\\{0\\}\\\\\n                \\beta\\in\\mathbb{F}_{2^m}}}\n\\#\\{x\\in\\mathbb{F}_{2^m}:f_{a,b}(x+\\alpha)+f_{a,b}(x)=\\beta\\}.\n$$\n对所有满足条件的 $m,a,b$，是否都有 $\\delta(f_{a,b})=8$？",
+      "title": "Calderini 关于逆函数五次与三次混合扰动差分均匀度的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070318-E00B-CalderiniMixedInversePerturbationUniformityIsEight",
+  "review_scope": {
+    "boundary_cases": "Degree eight is included. Either zero coefficient and a zero input difference are excluded. Zero output difference is allowed, and the inputs zero and the input difference remain in the count with the defined zero inverse.",
+    "correspondence": {
+      "conclusion": "For every allowed degree, field and coefficient pair, all eligible difference fibers have size at most eight and some eligible difference fiber has size exactly eight.",
+      "correspondence": "The manuscript displays the field, the perturbation, the difference count and its finite maximum. The Lean target models these with a finite field, a function using field inversion, a filtered cardinality and the two conditions for a maximum equal to eight.",
+      "definitions": "The inverse sends zero to zero. A difference fiber counts all field elements for which the sum of the two evaluations, at the input and its translate by a nonzero difference, equals the prescribed output difference.",
+      "hypotheses": "The extension degree is an arbitrary natural number at least eight. The field has order two raised to that degree and both coefficients are separately nonzero. These conditions allow even and odd degrees and equal nonzero coefficients.",
+      "reviewer": "site-review-BV_ghfCjMHe5ZCm1Shb6FcnfoNG4hwRL3ih1uVHhZjM",
+      "scope": "The reviewed proposition is the positive conjecture in item Four. Theorem Eight dot Eleven and Table Two supply background bounds and a boundary computation. Item Five separately asks for an odd degree spectrum and for nonlinearity.",
+      "source_statement": "The fixed preprint by Marco Calderini asks in Section Ten, subsection One, item Four whether differential uniformity equals eight in every extension degree at least eight for every pair of nonzero coefficients."
+    },
+    "dependencies": "The target uses Mathlib finite fields, inversion, natural powers, decidable equality and finite set cardinalities. The characteristic follows from the prime power field order. The manuscript interpretation uses the source definition from Section One.",
+    "domains": "The degree ranges over natural numbers at least eight, the field ranges over finite fields of that order, the two coefficients and input difference range over nonzero field elements, and the output difference and counted inputs range over the whole field.",
+    "nonvacuity": "A binary field exists in every allowed degree. Its multiplicative identity is an allowed value for either coefficient and the input difference. The output difference may be zero, so the finite family of fibers has at least one member.",
+    "preparer": "site-publication-3867b3cb7449299b06d2d2b29e1f8c0e62e3e81a",
+    "reviewer": "site-review-BV_ghfCjMHe5ZCm1Shb6FcnfoNG4hwRL3ih1uVHhZjM",
+    "source_sha256": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc",
+    "target_digest": "52a5097de70cb0bd33d39a5eaad7160cb870342c216d7b46f4807dfe0f3f70ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marco Calderini"
+    ],
+    "locator": "Section Ten, subsection One, item Four, page fifteen.",
+    "path": "README.md",
+    "prior_credit": "Marco Calderini proposed the conjecture, proved the bounds in Theorem Eight dot Eleven, and reported the finite-field computations in Table Two.",
+    "revision": "3867b3cb7449299b06d2d2b29e1f8c0e62e3e81a",
+    "sha256": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc"
+  },
+  "source_digest": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc",
+  "sources": {
+    "README.md": {
+      "sha256": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 8 ≤ m →\n    ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n      Fintype.card F = 2 ^ m →\n      ∀ (a b : F), a ≠ 0 → b ≠ 0 →\n        let f : F → F := fun x => x⁻¹ + a * x ^ 5 + b * x ^ 3\n        let fiberSize : F → F → ℕ := fun α β =>\n          (Finset.univ.filter (fun x : F => f (x + α) + f x = β)).card\n        (∀ α β : F, α ≠ 0 → fiberSize α β ≤ 8) ∧\n          (∃ α β : F, α ≠ 0 ∧ fiberSize α β = 8)\n",
+    "state": "preparing",
+    "target_digest": "52a5097de70cb0bd33d39a5eaad7160cb870342c216d7b46f4807dfe0f3f70ad"
+  },
+  "target_id": "proposition"
+}
