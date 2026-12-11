@@ -24,6 +24,30 @@
           "value": "确定当二元扩张次数至少为八时，加入非零五次项和非零三次项的逆函数，其差分均匀度是否总能达到上界八。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree eight is included. Either zero coefficient and a zero input difference are excluded. Zero output difference is allowed, and the inputs zero and the input difference remain in the count with the defined zero inverse.",
+        "correspondence": {
+          "conclusion": "For every allowed degree, field and coefficient pair, all eligible difference fibers have size at most eight and some eligible difference fiber has size exactly eight.",
+          "correspondence": "The manuscript displays the field, the perturbation, the difference count and its finite maximum. The Lean target models these with a finite field, a function using field inversion, a filtered cardinality and the two conditions for a maximum equal to eight.",
+          "definitions": "The inverse sends zero to zero. A difference fiber counts all field elements for which the sum of the two evaluations, at the input and its translate by a nonzero difference, equals the prescribed output difference.",
+          "hypotheses": "The extension degree is an arbitrary natural number at least eight. The field has order two raised to that degree and both coefficients are separately nonzero. These conditions allow even and odd degrees and equal nonzero coefficients.",
+          "reviewer": "site-review-BV_ghfCjMHe5ZCm1Shb6FcnfoNG4hwRL3ih1uVHhZjM",
+          "scope": "The reviewed proposition is the positive conjecture in item Four. Theorem Eight dot Eleven and Table Two supply background bounds and a boundary computation. Item Five separately asks for an odd degree spectrum and for nonlinearity.",
+          "source_statement": "The fixed preprint by Marco Calderini asks in Section Ten, subsection One, item Four whether differential uniformity equals eight in every extension degree at least eight for every pair of nonzero coefficients."
+        },
+        "dependencies": "The target uses Mathlib finite fields, inversion, natural powers, decidable equality and finite set cardinalities. The characteristic follows from the prime power field order. The manuscript interpretation uses the source definition from Section One.",
+        "domains": "The degree ranges over natural numbers at least eight, the field ranges over finite fields of that order, the two coefficients and input difference range over nonzero field elements, and the output difference and counted inputs range over the whole field.",
+        "evidence": {
+          "audit_sha256": "e0d51ca878f7615ee4f7467bfa938bb6ddf949e7f20cadfab7c1df4717b0a399",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63298b8fb712006e2d7fb839a8461d75b7b2e321472d3ed983b04eb16be20c02"
+        },
+        "nonvacuity": "A binary field exists in every allowed degree. Its multiplicative identity is an allowed value for either coefficient and the input difference. The output difference may be zero, so the finite family of fibers has at least one member.",
+        "preparer": "site-publication-3867b3cb7449299b06d2d2b29e1f8c0e62e3e81a",
+        "reviewer": "site-review-BV_ghfCjMHe5ZCm1Shb6FcnfoNG4hwRL3ih1uVHhZjM",
+        "source_sha256": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc",
+        "target_digest": "52a5097de70cb0bd33d39a5eaad7160cb870342c216d7b46f4807dfe0f3f70ad"
+      },
       "source": {
         "authors": [
           "Marco Calderini"
@@ -34,7 +58,7 @@
         "revision": "3867b3cb7449299b06d2d2b29e1f8c0e62e3e81a",
         "sha256": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52a5097de70cb0bd33d39a5eaad7160cb870342c216d7b46f4807dfe0f3f70ad"
     }
   }

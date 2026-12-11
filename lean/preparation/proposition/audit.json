@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound admits degree eight and excludes degree seven. No divisibility or parity condition restricts the extension degree.",
+      "clause": "field-and-degree",
+      "conclusion": "Once the field and degree satisfy these conditions, the remaining proposition requires the exact maximum for every admissible coefficient pair in that field.",
+      "definitions": "The finite field of order a power of two is represented by a field instance and a finite enumeration whose cardinality is prescribed.",
+      "dependencies": "This correspondence uses the finite field order and characteristic relationship and the fact that finite fields of the same order are isomorphic.",
+      "hypotheses": "The cardinality is two raised to the degree. For the allowed degrees this forces characteristic two, and the numerical lower bound is inclusive.",
+      "nonvacuity": "For every such degree the finite field of that prime power order exists, and finite fields admit decidable equality and an enumeration.",
+      "quantifiers": "The degree binder precedes the field binder and covers every natural degree satisfying the lower bound, matching every integer in the source range.",
+      "scope_and_credit": "Section One fixes the binary field notation and Calderini sets the lower bound in item Four of his open problems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of one zero coefficient is excluded. Both coefficients may equal the field identity, which gives an included example.",
+      "clause": "nonzero-coefficients",
+      "conclusion": "For each pair satisfying the two premises the target requires the exact same maximum value, with a witness permitted to depend on that pair.",
+      "definitions": "The first coefficient multiplies the fifth power and the second coefficient multiplies the third power in the single mixed perturbation.",
+      "dependencies": "Only the field operations and the distinction between zero and one are needed to interpret the separate nonzero premises.",
+      "hypotheses": "There is a separate nonzero premise for each coefficient. Equality between the two coefficients is permitted by the source and by Lean.",
+      "nonvacuity": "A field has distinct zero and multiplicative identity, so the admissible coefficient pairs form a nonempty set.",
+      "quantifiers": "The two coefficients are chosen independently and universally from the fixed field after its size has been specified.",
+      "scope_and_credit": "Calderini explicitly specifies that both coefficients are nonzero in item Four. The unmixed perturbations are considered elsewhere in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at zero is zero because the inverse and both positive powers vanish there. The function is therefore defined on every possible counted input.",
+      "clause": "mixed-perturbation-and-zero",
+      "conclusion": "Every occurrence of the perturbation in the later difference count uses the same function with exactly these two powers and these coefficients.",
+      "definitions": "The Lean expression adds the field inverse to the fifth power with the first coefficient and the third power with the second coefficient. Field inversion sends zero to zero.",
+      "dependencies": "Mathlib field inversion supplies the zero convention, and ordinary multiplication, addition and natural powers realize the two polynomial terms.",
+      "hypotheses": "The function uses the finite field and coefficients already restricted by the previous binders, and the definition itself applies to every input.",
+      "nonvacuity": "The function has a value at zero and at every other point of the nonempty field, so no input is lost in the subsequent filtering.",
+      "quantifiers": "The local function is defined for every field element for the already chosen degree, field and admissible coefficients.",
+      "scope_and_credit": "The mixed formula is the one in Calderini’s item Four. The definition of the inverse at zero comes from Section One of the same preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an allowed output difference. For a nonzero input difference, zero and that difference are eligible inputs whenever their evaluations give the prescribed output.",
+      "clause": "difference-fiber",
+      "conclusion": "Taking the cardinality of the filtered universal finite set gives the exact solution count used as each entry in the maximum.",
+      "definitions": "The finite set filter retains exactly those inputs for which the perturbation at the translated input plus its value at the original input equals the output difference.",
+      "dependencies": "Finite enumeration and decidable equality give a well-defined natural number for each count. Field addition is the addition in the paper’s difference equation.",
+      "hypotheses": "The function is defined everywhere on the binary field. The local count is total in both differences and the statements using the count impose the required nonzero input difference.",
+      "nonvacuity": "Each filter is defined even when it returns the empty set. The field identity is an eligible nonzero input difference, and the field has at least the zero output difference.",
+      "quantifiers": "The output difference can be any field element and all field elements are candidates for the input counted in each fiber. The subsequent maximum restricts the input difference to nonzero values.",
+      "scope_and_credit": "This reproduces the fiber count in the definition in Section One of Calderini’s paper and applies it to the function from item Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The attainment obligation includes degree eight and every larger degree. The witness is allowed to have zero output difference and is required to have a nonzero input difference.",
+      "clause": "maximum-equals-eight",
+      "conclusion": "The two conjuncts say that every eligible fiber has at most eight elements and at least one eligible fiber has exactly eight elements, which is the positive equality requested.",
+      "definitions": "A number is the maximum of the finite nonempty collection of fiber sizes exactly when it is an upper bound and one of the fiber sizes equals it.",
+      "dependencies": "The equality is equivalent to the two conjuncts by the elementary characterization of an attained maximum over the finite family. The target uses the prior local fiber definition.",
+      "hypotheses": "Both halves are under the same field, degree and coefficient premises. In each half, the input difference must be nonzero, and the output difference is unrestricted.",
+      "nonvacuity": "The finite field has a nonzero element, so eligible difference pairs exist. Requiring size eight for one pair is a substantive existential obligation.",
+      "quantifiers": "The inequality covers every nonzero input difference and every output difference. For each fixed admissible coefficient pair, the existential statement selects an eligible pair of differences.",
+      "scope_and_credit": "Calderini posed equality in item Four. His written upper bound is one part of the equality and the reported degree eight counts address one degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63298b8fb712006e2d7fb839a8461d75b7b2e321472d3ed983b04eb16be20c02",
+  "repository": "lean4human/L4H-20261211-070318-E00B-CalderiniMixedInversePerturbationUniformityIsEight",
+  "reviewer_operation": "site-review-BV_ghfCjMHe5ZCm1Shb6FcnfoNG4hwRL3ih1uVHhZjM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses together cover the complete conjecture in item Four and the definitions it uses from Section One. They account for the degree threshold, the finite field, the two independent nonzero coefficients, the perturbation and its value at zero, all counted inputs and both difference parameters, the universal upper bound and a witness attaining eight. The paper’s degree eight computation and general bounds explain the conjecture. The spectrum and nonlinearity in item Five are separately posed and contribute no extra assumptions or conclusions.",
+  "source_digest": "8b56200f65d55626f62616c0fd877aa76061c5b9da5f4c3382f0ab5c405854bc",
+  "target_id": "proposition"
+}
